@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spark Studio — AI Creative Tools for Bold Businesses</title>
+  <meta name="description" content="Spark Studio is an AI-powered creative platform built for entrepreneurs and small businesses. Design stunning visuals, grow your brand, publish everywhere." />
+  <meta name="keywords" content="spark studio, AI design platform, creative tool for small business, brand builder, AI graphics, entrepreneur design tool, visual content creator, online branding tool" />
+  <meta name="author" content="Spark Studio" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.sparkstudio.io/" />
+  <meta property="og:title" content="Spark Studio — AI Creative Tools for Bold Businesses" />
+  <meta property="og:description" content="AI-powered creative platform. Design. Brand. Publish." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.sparkstudio.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spark Studio — AI Creative Tools for Bold Businesses" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spark Studio","url":"https://www.sparkstudio.io","applicationCategory":"DesignApplication","operatingSystem":"Web, iOS, Android","description":"AI-powered creative platform for small businesses","offers":[{"@type":"Offer","name":"Starter","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Creator","price":"12","priceCurrency":"USD"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"12400"}}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SPARKST0001"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SPARKST0001',{page_title:document.title,page_location:window.location.href});function trackEvent(c,a,l){gtag('event',a,{event_category:c,event_label:l});}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --blk: #080808;
+      --off: #111111;
+      --drk: #1a1a1a;
+      --mid: #2a2a2a;
+      --mut: #666666;
+      --brd: #1e1e1e;
+      --wht: #f5f2ec;
+      --lim: #c8f135;
+      --red: #ff3b2f;
+      --fd: 'Bebas Neue', sans-serif;
+      --fb: 'Barlow', sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--blk);
+      color: var(--wht);
+      font-family: var(--fb);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─────────────────────────────────────────
+       GRAIN
+    ───────────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9998;
+      pointer-events: none; opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+      animation: grain .7s steps(1) infinite;
+    }
+    @keyframes grain {
+      0%,100%{transform:translate(0,0)} 10%{transform:translate(-2%,-3%)} 20%{transform:translate(3%,2%)}
+      30%{transform:translate(-1%,4%)} 40%{transform:translate(4%,-1%)} 50%{transform:translate(-3%,1%)}
+      60%{transform:translate(1%,-4%)} 70%{transform:translate(-4%,3%)} 80%{transform:translate(2%,1%)} 90%{transform:translate(-1%,-2%)}
+    }
+
+    /* ─────────────────────────────────────────
+       CUSTOM CURSOR
+    ───────────────────────────────────────── */
+    #cdot {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--lim);
+      transform: translate(-50%,-50%);
+      transition: width .15s, height .15s, background .15s, opacity .15s;
+      mix-blend-mode: difference;
+    }
+    #cring {
+      position: fixed; z-index: 9997; pointer-events: none;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(200,241,53,.4);
+      transform: translate(-50%,-50%);
+    }
+    body.ch #cdot { width: 60px; height: 60px; background: var(--lim); opacity: .15; border-radius: 50%; }
+    body.ch #cring { width: 0; height: 0; opacity: 0; }
+    body.ch-text #cdot { width: 3px; height: 28px; border-radius: 2px; background: var(--lim); }
+    body.ch-text #cring { opacity: 0; }
+
+    /* ─────────────────────────────────────────
+       LOADER
+    ───────────────────────────────────────── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9000;
+      background: var(--blk);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity .9s var(--ease-out), visibility .9s;
+    }
+    #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .lw {
+      font-family: var(--fd);
+      font-size: clamp(70px, 13vw, 170px);
+      letter-spacing: .02em;
+      overflow: hidden; line-height: .95;
+    }
+    .lw span {
+      display: inline-block;
+      animation: slideUp .75s var(--ease-in-out) both;
+    }
+    .lw:nth-child(2) span { animation-delay: .1s; color: var(--lim); }
+    @keyframes slideUp {
+      from { transform: translateY(105%); }
+      to   { transform: translateY(0); }
+    }
+    .lbar-wrap {
+      width: min(340px, 65vw); height: 1px;
+      background: var(--brd); margin-top: 52px; overflow: hidden;
+      position: relative;
+    }
+    .lbar { height: 100%; background: var(--lim); width: 0; }
+    .lpct {
+      font-family: var(--fd); font-size: 12px; letter-spacing: .2em;
+      color: var(--mut); margin-top: 10px; width: min(340px, 65vw);
+      display: flex; justify-content: space-between;
+    }
+
+    /* ─────────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 800;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+      border-bottom: 1px solid var(--brd);
+      background: rgba(8,8,8,.9);
+      backdrop-filter: blur(20px);
+      transform: translateY(-100%);
+      transition: transform .8s var(--ease-out), border-color .3s;
+    }
+    nav.visible { transform: translateY(0); }
+
+    .nlogo {
+      font-family: var(--fd); font-size: 21px; letter-spacing: .1em;
+      color: var(--wht); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      position: relative; overflow: hidden;
+    }
+    /* Nav logo hover: lime sweep */
+    .nlogo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--lim);
+      transform: translateX(-102%);
+      transition: transform .35s var(--ease-in-out);
+      z-index: -1;
+    }
+    .nlogo:hover { color: var(--blk); }
+    .nlogo:hover::after { transform: translateX(0); }
+    .nlogo:hover .nmark { background: var(--blk); }
+
+    .nmark {
+      width: 24px; height: 24px; background: var(--lim);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      display: inline-block;
+      transition: background .35s;
+    }
+    .nlinks { display: flex; gap: 36px; list-style: none; }
+    .nlinks a {
+      font-size: 11px; font-weight: 400; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--mut);
+      text-decoration: none; position: relative; padding-bottom: 2px;
+    }
+    /* Underline slide in from left */
+    .nlinks a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--lim);
+      transition: width .3s var(--ease-out);
+    }
+    .nlinks a:hover { color: var(--wht); }
+    .nlinks a:hover::after { width: 100%; }
+
+    /* Magnetic CTA button */
+    .ncta-wrap { position: relative; display: inline-block; }
+    .ncta {
+      font-family: var(--fd); font-size: 14px; letter-spacing: .12em;
+      padding: 10px 24px;
+      border: 1px solid rgba(245,242,236,.3);
+      color: var(--wht); background: transparent;
+      cursor: none; text-decoration: none; display: inline-block;
+      position: relative; overflow: hidden;
+      transition: color .3s, border-color .3s;
+    }
+    .ncta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--lim);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform .35s var(--ease-in-out);
+    }
+    .ncta:hover { color: var(--blk); border-color: var(--lim); }
+    .ncta:hover::before { transform: scaleY(1); }
+    .ncta span { position: relative; z-index: 1; }
+
+    /* ─────────────────────────────────────────
+       TEXT SPLIT ANIMATION SYSTEM
+       Each .split-line wraps text in a clip container.
+       Child .tl-inner slides up on .reveal-in
+    ───────────────────────────────────────── */
+    .split-wrap { overflow: hidden; display: block; }
+    .split-inner {
+      display: block;
+      transform: translateY(110%);
+      transition: transform .9s var(--ease-out);
+    }
+    .split-wrap.reveal-in .split-inner { transform: translateY(0); }
+
+    /* Fade + slide from left for body text */
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+    }
+    .fade-left.reveal-in { opacity: 1; transform: translateX(0); }
+
+    /* Fade up for cards, generic elements */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .75s var(--ease-out), transform .75s var(--ease-out);
+    }
+    .fade-up.reveal-in { opacity: 1; transform: translateY(0); }
+
+    /* Scale in for metric numbers */
+    .scale-in {
+      opacity: 0;
+      transform: scale(.88);
+      transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+    }
+    .scale-in.reveal-in { opacity: 1; transform: scale(1); }
+
+    /* Line draw — width grows from 0 */
+    .line-draw {
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .9s var(--ease-out);
+    }
+    .line-draw.reveal-in { transform: scaleX(1); }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      padding: 140px 5% 0;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      border-bottom: 1px solid var(--brd);
+    }
+    .hgrid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(30,30,30,.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,30,30,.6) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    /* Parallax container — JS will translateY this */
+    .hgrid-parallax { will-change: transform; }
+
+    .hbrow {
+      font-size: 11px; font-weight: 400; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--mut);
+      margin-bottom: 22px;
+      display: flex; align-items: center; gap: 14px;
+      opacity: 0; animation: fadeIn .6s var(--ease-out) 1.6s forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .hbrow::before { content: ''; width: 28px; height: 1px; background: var(--mut); display: inline-block; }
+
+    /* Hero headline — each word animated after loader */
+    h1.hh {
+      font-family: var(--fd);
+      font-size: clamp(80px, 14vw, 200px);
+      line-height: .88; letter-spacing: -.01em;
+      color: var(--wht); position: relative; z-index: 1;
+    }
+    h1.hh .hl { color: var(--lim); }
+    h1.hh .ho { -webkit-text-stroke: 2px var(--wht); color: transparent; }
+
+    .hbot {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-top: 48px; flex-wrap: wrap; gap: 32px;
+    }
+    .hdesc { font-size: 15px; color: var(--mut); line-height: 1.8; max-width: 340px; font-weight: 300; }
+
+    /* Magnetic button */
+    .mag-btn-wrap { position: relative; display: inline-block; }
+    .bp {
+      font-family: var(--fd); font-size: 16px; letter-spacing: .12em;
+      padding: 15px 36px; transition: color .3s; text-decoration: none;
+      cursor: none; display: inline-block; position: relative; overflow: hidden;
+    }
+    .bp::before {
+      content: ''; position: absolute; inset: 0;
+      transition: transform .35s var(--ease-in-out);
+    }
+    .bps { color: var(--blk); border: 1px solid var(--lim); }
+    .bps::before { background: var(--lim); transform: scaleX(1); }
+    .bps:hover { color: var(--blk); }
+    .bps:hover::before { background: var(--wht); transform: scaleX(1); }
+    .bpg { color: var(--wht); border: 1px solid var(--brd); }
+    .bpg::before { background: transparent; transform: scaleY(0); transform-origin: bottom; }
+    .bpg:hover { color: var(--blk); border-color: var(--wht); }
+    .bpg:hover::before { background: var(--wht); transform: scaleY(1); }
+    .bp span { position: relative; z-index: 1; }
+
+    .hacts { display: flex; gap: 14px; align-items: center; }
+    .hstats { display: flex; gap: 40px; }
+    .hsn {
+      font-family: var(--fd); font-size: 44px;
+      color: var(--wht); letter-spacing: .02em; line-height: 1;
+    }
+    .hsl { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--mut); margin-top: 5px; }
+
+    /* Ticker */
+    .htick { overflow: hidden; border-top: 1px solid var(--brd); padding: 13px 0; background: var(--off); margin-top: 48px; }
+    .mt { display: flex; width: max-content; animation: mq 30s linear infinite; }
+    .mt:hover { animation-play-state: paused; }
+    @keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .mi {
+      font-family: var(--fd); font-size: 13px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--mut); white-space: nowrap;
+      padding: 0 28px; display: flex; align-items: center; gap: 28px;
+    }
+    .mi::after { content: '✦'; color: var(--lim); font-size: 9px; }
+
+    /* ─────────────────────────────────────────
+       SECTION SHARED
+    ───────────────────────────────────────── */
+    section { border-bottom: 1px solid var(--brd); }
+
+    .sl {
+      font-size: 10px; font-weight: 400; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--mut);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+    }
+    .sl::before { content: ''; display: inline-block; width: 18px; height: 1px; background: var(--mut); }
+
+    .bh {
+      font-family: var(--fd);
+      font-size: clamp(52px, 8vw, 108px);
+      line-height: .9; letter-spacing: .01em; color: var(--wht);
+    }
+    .bh .ac { color: var(--lim); }
+    .bh .ou { -webkit-text-stroke: 1.5px var(--wht); color: transparent; }
+
+    .sec-row {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 40px;
+      margin-bottom: 64px; flex-wrap: wrap;
+    }
+    .sec-body-text {
+      font-size: 14px; color: var(--mut); max-width: 320px;
+      line-height: 1.8; font-weight: 300; align-self: flex-end;
+    }
+
+    /* ─────────────────────────────────────────
+       FEATURES
+    ───────────────────────────────────────── */
+    #features { padding: 100px 5%; }
+
+    .fg {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: var(--brd); border: 1px solid var(--brd);
+    }
+    .fc {
+      background: var(--blk); padding: 48px 36px;
+      position: relative; overflow: hidden;
+      transition: background .4s;
+    }
+    /* Lime fill wipe on hover */
+    .fc::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--lim);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform .45s var(--ease-in-out);
+      z-index: 0;
+    }
+    .fc:hover::before { transform: scaleY(1); }
+    .fc:hover .fi,
+    .fc:hover .fn,
+    .fc:hover .fd2,
+    .fc:hover .arr { color: var(--blk); }
+    .fc:hover .fic-glyph { filter: grayscale(1) brightness(0); }
+
+    .fi {
+      font-family: var(--fd); font-size: 11px; letter-spacing: .15em;
+      color: var(--brd); margin-bottom: 36px; display: block;
+      position: relative; z-index: 1;
+      transition: color .3s;
+    }
+    .fic-glyph { font-size: 30px; margin-bottom: 20px; display: block; position: relative; z-index: 1; transition: filter .3s; }
+    .fn {
+      font-family: var(--fd); font-size: 26px; letter-spacing: .04em;
+      color: var(--wht); margin-bottom: 14px; line-height: 1.05;
+      position: relative; z-index: 1; transition: color .3s;
+    }
+    .fd2 {
+      font-size: 13px; color: var(--mut); line-height: 1.75; font-weight: 300;
+      position: relative; z-index: 1; transition: color .3s;
+    }
+    .arr {
+      position: absolute; bottom: 28px; right: 28px;
+      font-size: 22px; color: var(--brd);
+      transition: transform .4s var(--ease-out), color .3s;
+      z-index: 1;
+    }
+    .fc:hover .arr { transform: translate(4px,-4px); color: var(--blk); }
+
+    /* ─────────────────────────────────────────
+       PRICING
+    ───────────────────────────────────────── */
+    #pricing { padding: 100px 5%; }
+
+    .pr { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--brd); border: 1px solid var(--brd); }
+    .pl {
+      background: var(--blk); padding: 48px 36px;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: background .4s;
+    }
+    .pl::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--lim);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .5s var(--ease-out);
+    }
+    .pl:hover { background: var(--off); }
+    .pl:hover::after { transform: scaleX(1); }
+
+    .pl.ft { background: var(--lim); }
+    .pl.ft:hover { background: #d4f845; }
+    .pl.ft::after { display: none; }
+    .pl.ft * { color: var(--blk) !important; }
+    .pl.ft .psep { background: rgba(0,0,0,.15); }
+    .pl.ft .px { color: rgba(0,0,0,.3) !important; }
+    .pl.ft .pbt { border-color: var(--blk) !important; }
+    .pl.ft .pbt:hover { background: var(--blk); color: var(--lim) !important; }
+
+    .ptier { font-family: var(--fd); font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--mut); margin-bottom: 20px; }
+    .ppr { font-family: var(--fd); font-size: clamp(60px,7vw,90px); color: var(--wht); line-height: 1; letter-spacing: -.02em; }
+    .ppr sup { font-size: 28px; vertical-align: top; margin-top: 14px; }
+    .ppr sub { font-size: 16px; color: var(--mut); font-weight: 300; font-family: var(--fb); }
+    .ptag { font-size: 12px; color: var(--mut); margin: 14px 0 28px; font-weight: 300; line-height: 1.6; letter-spacing: .02em; }
+    .psep { height: 1px; background: var(--brd); margin-bottom: 28px; }
+    .pperks { list-style: none; flex: 1; }
+    .pperks li { font-size: 13px; color: var(--mut); padding: 9px 0; border-bottom: 1px solid var(--brd); display: flex; align-items: center; gap: 10px; font-weight: 300; transition: color .2s, padding-left .2s; }
+    .pperks li:last-child { border-bottom: none; }
+    .pperks li:hover { color: var(--wht); padding-left: 6px; }
+    .pl.ft .pperks li:hover { color: var(--blk) !important; }
+    .pck { color: var(--lim); font-size: 14px; }
+    .px { color: var(--brd); }
+    .pbw { margin-top: 36px; }
+    .pbt {
+      width: 100%; padding: 14px;
+      font-family: var(--fd); font-size: 15px; letter-spacing: .12em;
+      border: 1px solid; cursor: none; text-align: center;
+      display: block; text-decoration: none;
+      position: relative; overflow: hidden;
+      transition: color .3s, border-color .3s;
+    }
+    .pbt::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--lim);
+      transform: translateY(101%);
+      transition: transform .35s var(--ease-in-out);
+    }
+    .pbt span { position: relative; z-index: 1; }
+    .pbd { border-color: var(--brd); color: var(--wht); }
+    .pbd:hover { color: var(--blk); border-color: var(--lim); }
+    .pbd:hover::before { transform: translateY(0); }
+    .phot { position: absolute; top: -1px; right: 36px; background: var(--blk); color: var(--lim); font-family: var(--fd); font-size: 11px; letter-spacing: .12em; padding: 5px 12px; border: 1px solid var(--lim); border-top: none; }
+
+    /* ─────────────────────────────────────────
+       BLOG
+    ───────────────────────────────────────── */
+    #blog { padding: 100px 5%; }
+
+    .bg2 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--brd); border: 1px solid var(--brd); }
+    .bc { background: var(--blk); overflow: hidden; cursor: none; position: relative; }
+
+    .bth {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--brd); position: relative; overflow: hidden;
+    }
+    .bthb {
+      position: absolute; inset: 0;
+      transition: transform .7s var(--ease-out);
+    }
+    .bc:hover .bthb { transform: scale(1.1); }
+    .bt1 { background: linear-gradient(135deg,#111,#2a2a2a); }
+    .bt2 { background: linear-gradient(135deg,#0a140a,#162016); }
+    .bt3 { background: linear-gradient(135deg,#140a0a,#2a1400); }
+    .bthg { position: relative; z-index: 1; font-size: 52px; transition: transform .4s var(--ease-out); }
+    .bc:hover .bthg { transform: scale(1.15) rotate(-5deg); }
+
+    /* Lime overlay on card hover */
+    .bc::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: var(--lim);
+      opacity: 0;
+      transition: opacity .4s;
+      mix-blend-mode: overlay;
+    }
+    .bc:hover::after { opacity: .06; }
+
+    .bbd { padding: 32px; }
+    .bmt { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .bcat { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--lim); font-weight: 400; }
+    .bdt { font-size: 11px; color: var(--mut); }
+    .btit {
+      font-family: var(--fd); font-size: 24px; letter-spacing: .02em;
+      color: var(--wht); line-height: 1.1; margin-bottom: 10px;
+      transition: color .3s;
+    }
+    .bc:hover .btit { color: var(--lim); }
+    .bsn { font-size: 13px; color: var(--mut); line-height: 1.7; font-weight: 300; }
+    .brd2 {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 18px; font-family: var(--fd); font-size: 13px;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--mut); text-decoration: none;
+      transition: color .25s, gap .25s, letter-spacing .25s;
+    }
+    .bc:hover .brd2 { color: var(--lim); gap: 16px; letter-spacing: .2em; }
+
+    /* ─────────────────────────────────────────
+       REVIEWS
+    ───────────────────────────────────────── */
+    #reviews { padding: 100px 5%; }
+
+    .rg { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--brd); border: 1px solid var(--brd); }
+    .rc {
+      background: var(--blk); padding: 44px 36px;
+      position: relative; overflow: hidden;
+      transition: background .4s;
+    }
+    /* Left border sweep on hover */
+    .rc::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 2px; height: 0;
+      background: var(--lim);
+      transition: height .5s var(--ease-out);
+    }
+    .rc:hover { background: var(--off); }
+    .rc:hover::before { height: 100%; }
+
+    .rqm { font-family: var(--fd); font-size: 88px; line-height: .55; color: var(--brd); display: block; margin-bottom: 18px; transition: color .3s; }
+    .rc:hover .rqm { color: var(--lim); }
+    .rtxt {
+      font-size: 14px; color: var(--mut); line-height: 1.8;
+      font-style: italic; font-weight: 300; margin-bottom: 28px;
+      transition: color .3s;
+    }
+    .rc:hover .rtxt { color: rgba(245,242,236,.7); }
+    .rauth { display: flex; align-items: center; gap: 14px; }
+    .rin {
+      width: 40px; height: 40px; border: 1px solid var(--brd);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--fd); font-size: 18px; color: var(--mut);
+      flex-shrink: 0; transition: border-color .3s, color .3s, background .3s;
+    }
+    .rc:hover .rin { border-color: var(--lim); color: var(--blk); background: var(--lim); }
+    .rn { font-family: var(--fd); font-size: 15px; letter-spacing: .06em; color: var(--wht); }
+    .rr { font-size: 11px; color: var(--mut); margin-top: 2px; letter-spacing: .05em; }
+    .rst { font-size: 12px; color: var(--lim); letter-spacing: .08em; margin-bottom: 8px; }
+
+    /* ─────────────────────────────────────────
+       SOCIAL
+    ───────────────────────────────────────── */
+    #social { padding: 100px 5%; }
+    .si { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .sh2 { font-family: var(--fd); font-size: clamp(44px,6vw,82px); line-height: .92; letter-spacing: .01em; color: var(--wht); margin-bottom: 24px; }
+    .ssub { font-size: 14px; color: var(--mut); line-height: 1.8; max-width: 380px; font-weight: 300; margin-bottom: 36px; }
+    .sbtns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .slnk {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 22px; border: 1px solid var(--brd);
+      font-family: var(--fd); font-size: 14px; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--wht);
+      text-decoration: none; cursor: none;
+      position: relative; overflow: hidden;
+      transition: color .3s, border-color .3s;
+    }
+    .slnk::before {
+      content: ''; position: absolute; inset: 0; background: var(--lim);
+      transform: translateX(-102%);
+      transition: transform .35s var(--ease-in-out);
+    }
+    .slnk span, .slnk svg { position: relative; z-index: 1; }
+    .slnk svg { width: 14px; height: 14px; fill: currentColor; }
+    .slnk:hover { color: var(--blk); border-color: var(--lim); }
+    .slnk:hover::before { transform: translateX(0); }
+
+    .scounts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--brd); border: 1px solid var(--brd); }
+    .sct {
+      background: var(--blk); padding: 32px 28px;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .sct::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: var(--lim);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s var(--ease-out);
+    }
+    .sct:hover { background: var(--off); }
+    .sct:hover::after { transform: scaleX(1); }
+    .sctp { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); margin-bottom: 10px; }
+    .sctn { font-family: var(--fd); font-size: 50px; color: var(--wht); letter-spacing: -.01em; line-height: 1; transition: color .3s; }
+    .sct:hover .sctn { color: var(--lim); }
+    .sctl { font-size: 11px; color: var(--mut); margin-top: 6px; letter-spacing: .05em; }
+
+    /* ─────────────────────────────────────────
+       ANALYTICS
+    ───────────────────────────────────────── */
+    #analytics { padding: 100px 5%; }
+    .am { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--brd); border: 1px solid var(--brd); margin-bottom: 1px; }
+    .ac {
+      background: var(--blk); padding: 40px 32px;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .ac::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--lim);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .5s var(--ease-out);
+    }
+    .ac:hover { background: var(--off); }
+    .ac:hover::before { transform: scaleX(1); }
+    .al { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); margin-bottom: 14px; }
+    .av { font-family: var(--fd); font-size: 54px; color: var(--wht); letter-spacing: -.02em; line-height: 1; margin-bottom: 8px; transition: color .3s; }
+    .ac:hover .av { color: var(--lim); }
+    .atr { font-size: 12px; font-weight: 400; letter-spacing: .04em; }
+    .tup { color: var(--lim); }
+    .tdn { color: var(--red); }
+
+    .cw { border: 1px solid var(--brd); border-top: none; padding: 40px 32px; background: var(--blk); }
+    .ch2 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }
+    .ct { font-family: var(--fd); font-size: 20px; letter-spacing: .06em; color: var(--wht); }
+    .cl { display: flex; gap: 20px; }
+    .cli { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--mut); letter-spacing: .08em; text-transform: uppercase; }
+    .csq { width: 8px; height: 8px; }
+    .bars { display: flex; gap: 8px; align-items: flex-end; height: 140px; }
+    .bcl { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+    .bp2 { display: flex; gap: 3px; align-items: flex-end; width: 100%; justify-content: center; }
+    .b2 {
+      border-radius: 2px 2px 0 0; min-width: 10px; cursor: none;
+      transition: opacity .2s, transform .2s;
+      transform-origin: bottom;
+    }
+    .b2:hover { opacity: .7; transform: scaleY(1.05); }
+    .bl { background: var(--lim); }
+    .bw { background: rgba(245,242,236,.18); }
+    .blbl { font-size: 10px; color: var(--mut); letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ─────────────────────────────────────────
+       AI SECTION
+    ───────────────────────────────────────── */
+    #ais { padding: 100px 5%; }
+    .ain { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .kwsl { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--mut); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+    .kwsl::before { content: ''; width: 16px; height: 1px; background: var(--mut); }
+    .kwc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+    .kt {
+      font-family: var(--fd); font-size: 13px; letter-spacing: .1em;
+      padding: 7px 16px; border: 1px solid; cursor: none;
+      transition: all .28s var(--ease-out); text-transform: uppercase;
+      position: relative; overflow: hidden;
+    }
+    .kt::before {
+      content: ''; position: absolute; inset: 0;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .28s var(--ease-in-out);
+    }
+    .kt span { position: relative; z-index: 1; }
+    .kh { border-color: var(--lim); color: var(--lim); }
+    .kh::before { background: var(--lim); }
+    .kh:hover { color: var(--blk); }
+    .kh:hover::before { transform: scaleX(1); }
+    .km { border-color: rgba(245,242,236,.4); color: var(--wht); }
+    .km::before { background: var(--wht); }
+    .km:hover { color: var(--blk); border-color: var(--wht); }
+    .km:hover::before { transform: scaleX(1); }
+    .kl { border-color: var(--brd); color: var(--mut); }
+    .kl::before { background: var(--mid); }
+    .kl:hover { color: var(--wht); border-color: var(--mid); }
+    .kl:hover::before { transform: scaleX(1); }
+
+    .aterm { background: var(--off); border: 1px solid var(--brd); }
+    .tbar { background: var(--drk); padding: 12px 20px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--brd); }
+    .tdot { width: 10px; height: 10px; border-radius: 50%; }
+    .ttit { font-size: 11px; color: var(--mut); letter-spacing: .12em; text-transform: uppercase; margin-left: 4px; }
+    .tr {
+      padding: 20px; border-bottom: 1px solid var(--brd);
+      display: flex; gap: 16px;
+      transition: background .25s, padding-left .25s;
+    }
+    .tr:last-child { border-bottom: none; }
+    .tr:hover { background: var(--drk); padding-left: 28px; }
+    .tico { font-size: 18px; flex-shrink: 0; }
+    .tkey { font-family: var(--fd); font-size: 15px; letter-spacing: .05em; color: var(--wht); margin-bottom: 4px; }
+    .tval { font-size: 12px; color: var(--mut); line-height: 1.6; font-weight: 300; margin-bottom: 8px; }
+    .sln { height: 3px; background: var(--brd); overflow: hidden; }
+    .slf { height: 100%; background: var(--lim); width: 0; transition: width 1.2s var(--ease-out); }
+    .smeta { font-size: 10px; color: var(--mut); letter-spacing: .1em; text-transform: uppercase; margin-top: 5px; }
+
+    /* ─────────────────────────────────────────
+       TICKERS
+    ───────────────────────────────────────── */
+    .tstrip { overflow: hidden; padding: 14px 0; border-bottom: 1px solid var(--brd); background: var(--off); }
+    .tstrip.inv { background: var(--lim); }
+    .tstrip.inv .mi { color: rgba(0,0,0,.7); }
+    .tstrip.inv .mi::after { color: var(--blk); }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer { background: var(--blk); border-top: 1px solid var(--brd); }
+    .fbig { padding: 80px 5% 60px; border-bottom: 1px solid var(--brd); position: relative; overflow: hidden; }
+    .fwm {
+      font-family: var(--fd);
+      font-size: clamp(64px, 12vw, 148px);
+      color: var(--wht); letter-spacing: -.01em; line-height: .9;
+    }
+    .fwm .fwo { -webkit-text-stroke: 2px rgba(245,242,236,.15); color: transparent; display: block; transition: -webkit-text-stroke .4s; }
+    .fbig:hover .fwm .fwo { -webkit-text-stroke: 2px var(--lim); }
+    .fwm .fwl { color: var(--lim); display: block; }
+
+    .fcols { padding: 48px 5% 32px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    .ftag { font-size: 13px; color: var(--mut); line-height: 1.75; max-width: 240px; margin-top: 14px; font-weight: 300; }
+    .fcol h4 { font-family: var(--fd); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--mut); margin-bottom: 20px; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fcol ul a {
+      font-size: 13px; color: var(--mut); text-decoration: none;
+      font-weight: 300; position: relative; display: inline-block;
+      transition: color .2s, padding-left .2s;
+    }
+    .fcol ul a::before { content: '→'; position: absolute; left: -18px; opacity: 0; color: var(--lim); font-size: 11px; transition: opacity .2s, left .2s; }
+    .fcol ul a:hover { color: var(--wht); padding-left: 20px; }
+    .fcol ul a:hover::before { opacity: 1; left: 0; }
+    .fbot { padding: 20px 5%; border-top: 1px solid var(--brd); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--mut); letter-spacing: .08em; }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media(max-width:960px){
+      .fg,.pr,.bg2,.rg,.am{grid-template-columns:1fr;}
+      .si,.ain{grid-template-columns:1fr;}
+      .fcols{grid-template-columns:1fr 1fr;}
+      .nlinks{display:none;}
+      .hstats{gap:20px;}
+    }
+
+    /* ─────────────────────────────────────────
+       PAGE TRANSITION CURTAIN
+    ───────────────────────────────────────── */
+    #page-curtain {
+      position: fixed; inset: 0; z-index: 10000;
+      pointer-events: none;
+      display: flex; flex-direction: column;
+    }
+    .curtain-panel {
+      flex: 1; background: var(--lim);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform .5s var(--ease-in-out);
+    }
+    #page-curtain.in .curtain-panel { transform: scaleY(1); }
+    #page-curtain.in .curtain-panel:nth-child(1){ transition-delay:0s; }
+    #page-curtain.in .curtain-panel:nth-child(2){ transition-delay:.04s; }
+    #page-curtain.in .curtain-panel:nth-child(3){ transition-delay:.08s; }
+    #page-curtain.in .curtain-panel:nth-child(4){ transition-delay:.12s; }
+    #page-curtain.in .curtain-panel:nth-child(5){ transition-delay:.16s; }
+    #page-curtain.out .curtain-panel {
+      transform-origin: bottom;
+      transform: scaleY(0);
+    }
+    #page-curtain.out .curtain-panel:nth-child(1){ transition-delay:.2s; }
+    #page-curtain.out .curtain-panel:nth-child(2){ transition-delay:.15s; }
+    #page-curtain.out .curtain-panel:nth-child(3){ transition-delay:.1s; }
+    #page-curtain.out .curtain-panel:nth-child(4){ transition-delay:.05s; }
+    #page-curtain.out .curtain-panel:nth-child(5){ transition-delay:0s; }
+
+    /* ─────────────────────────────────────────
+       SCROLL PROGRESS BAR
+    ───────────────────────────────────────── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      height: 2px; width: 0%;
+      background: var(--lim);
+      transition: width .1s linear;
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION NUMBER INDICATOR
+    ───────────────────────────────────────── */
+    #sec-indicator {
+      position: fixed; right: 5%; top: 50%; transform: translateY(-50%);
+      z-index: 700; display: flex; flex-direction: column; gap: 12px;
+      mix-blend-mode: difference;
+    }
+    .sid {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(200,241,53,.3); cursor: none;
+      transition: all .3s var(--ease-out);
+      position: relative;
+    }
+    .sid.active { background: var(--lim); transform: scale(1.6); }
+    .sid-label {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      font-family: var(--fd); font-size: 10px; letter-spacing: .15em;
+      color: var(--lim); white-space: nowrap; opacity: 0;
+      transition: opacity .2s; pointer-events: none;
+    }
+    .sid:hover .sid-label { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       TEXT SCRAMBLE — chars animate on hover
+    ───────────────────────────────────────── */
+    .scramble-text { cursor: none; display: inline-block; }
+
+    /* ─────────────────────────────────────────
+       MAGNETIC ZONE — bigger feel
+    ───────────────────────────────────────── */
+    .mag-zone {
+      position: relative;
+      transition: transform .4s var(--ease-out);
+      display: inline-block;
+    }
+
+    /* ─────────────────────────────────────────
+       HORIZONTAL SCROLL STRIP
+    ───────────────────────────────────────── */
+    #hscroll-section {
+      position: relative; overflow: hidden;
+      background: var(--off); border-bottom: 1px solid var(--brd);
+      padding: 0;
+    }
+    .hscroll-track {
+      display: flex; align-items: stretch;
+      width: max-content;
+      will-change: transform;
+    }
+    .hscroll-card {
+      width: 420px; min-height: 320px; flex-shrink: 0;
+      border-right: 1px solid var(--brd);
+      padding: 60px 48px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      transition: background .4s;
+    }
+    .hscroll-card:hover { background: var(--drk); }
+    .hscroll-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--lim);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .5s var(--ease-out);
+    }
+    .hscroll-card:hover::before { transform: scaleX(1); }
+    .hsc-num {
+      font-family: var(--fd); font-size: 80px; line-height: 1;
+      color: var(--brd); position: absolute; top: 28px; right: 28px;
+      transition: color .4s;
+    }
+    .hscroll-card:hover .hsc-num { color: var(--lim); }
+    .hsc-label {
+      font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--mut); margin-bottom: 12px;
+    }
+    .hsc-title {
+      font-family: var(--fd); font-size: 32px; letter-spacing: .04em;
+      color: var(--wht); line-height: 1.1; margin-bottom: 14px;
+    }
+    .hsc-desc { font-size: 13px; color: var(--mut); line-height: 1.7; font-weight: 300; }
+    .hscroll-drag-hint {
+      position: absolute; bottom: 28px; left: 5%;
+      font-family: var(--fd); font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--mut);
+      display: flex; align-items: center; gap: 10px;
+      opacity: 0; animation: fadeIn .6s ease 2.5s forwards;
+    }
+    .hscroll-arrow { animation: arrowPulse 1.4s ease-in-out infinite; }
+    @keyframes arrowPulse {
+      0%,100%{transform:translateX(0)} 50%{transform:translateX(8px)}
+    }
+    .hscroll-intro {
+      padding: 60px 5% 32px;
+      border-bottom: 1px solid var(--brd);
+      background: var(--blk);
+    }
+
+    /* ─────────────────────────────────────────
+       COUNTER ANIMATION
+    ───────────────────────────────────────── */
+    .count-up { display: inline-block; }
+
+    /* ─────────────────────────────────────────
+       HOVER LIFT CARDS
+    ───────────────────────────────────────── */
+    .fc {
+      transition: transform .4s var(--ease-out), background .3s, box-shadow .4s;
+    }
+    .fc:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(200,241,53,.06);
+    }
+
+    /* ─────────────────────────────────────────
+       GLITCH TEXT EFFECT on hover
+    ───────────────────────────────────────── */
+    .glitch-hover {
+      position: relative; display: inline-block;
+    }
+    .glitch-hover::before,
+    .glitch-hover::after {
+      content: attr(data-text);
+      position: absolute; top: 0; left: 0;
+      width: 100%; opacity: 0;
+      transition: opacity .1s;
+    }
+    .glitch-hover::before { color: var(--lim); clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%); }
+    .glitch-hover::after  { color: var(--red); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+    .glitch-hover:hover::before {
+      opacity: 1;
+      animation: glitchA .3s steps(2) 1;
+    }
+    .glitch-hover:hover::after {
+      opacity: 1;
+      animation: glitchB .3s steps(2) 1;
+    }
+    @keyframes glitchA {
+      0%{transform:translate(-3px,0)} 50%{transform:translate(3px,-1px)} 100%{transform:translate(0,0)}
+    }
+    @keyframes glitchB {
+      0%{transform:translate(3px,0)} 50%{transform:translate(-3px,1px)} 100%{transform:translate(0,0)}
+    }
+
+    /* ─────────────────────────────────────────
+       FLOATING PARTICLES
+    ───────────────────────────────────────── */
+    #particles {
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none; overflow: hidden;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: var(--lim); opacity: 0;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0%  { opacity: 0; transform: translateY(100vh) scale(0); }
+      10% { opacity: .15; }
+      90% { opacity: .05; }
+      100%{ opacity: 0; transform: translateY(-100px) scale(1); }
+    }
+
+    /* ─────────────────────────────────────────
+       SMOOTH REVEAL — word-by-word chars
+    ───────────────────────────────────────── */
+    .char-reveal .char {
+      display: inline-block;
+      opacity: 0; transform: translateY(60%) rotate(4deg);
+      transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+    }
+    .char-reveal.revealed .char {
+      opacity: 1; transform: translateY(0) rotate(0deg);
+    }
+
+    /* ─────────────────────────────────────────
+       STAGGER REVEAL — feature cards
+    ───────────────────────────────────────── */
+    .stagger-parent .stagger-child {
+      opacity: 0; transform: translateY(30px) scale(.97);
+      transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+    }
+    .stagger-parent.revealed .stagger-child:nth-child(1){opacity:1;transform:none;transition-delay:.0s;}
+    .stagger-parent.revealed .stagger-child:nth-child(2){opacity:1;transform:none;transition-delay:.08s;}
+    .stagger-parent.revealed .stagger-child:nth-child(3){opacity:1;transform:none;transition-delay:.16s;}
+    .stagger-parent.revealed .stagger-child:nth-child(4){opacity:1;transform:none;transition-delay:.24s;}
+    .stagger-parent.revealed .stagger-child:nth-child(5){opacity:1;transform:none;transition-delay:.32s;}
+    .stagger-parent.revealed .stagger-child:nth-child(6){opacity:1;transform:none;transition-delay:.40s;}
+
+    /* ─────────────────────────────────────────
+       TILT CARD (3D hover)
+    ───────────────────────────────────────── */
+    .tilt-card {
+      transition: transform .2s var(--ease-out), box-shadow .2s;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* ─────────────────────────────────────────
+       CTA RIBBON — fixed bottom
+    ───────────────────────────────────────── */
+    #cta-ribbon {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 600;
+      background: var(--lim); color: var(--blk);
+      padding: 14px 5%; display: flex; align-items: center; justify-content: space-between;
+      transform: translateY(100%);
+      transition: transform .6s var(--ease-out);
+    }
+    #cta-ribbon.visible { transform: translateY(0); }
+    .cta-ribbon-text {
+      font-family: var(--fd); font-size: 16px; letter-spacing: .08em;
+      color: var(--blk);
+    }
+    .cta-ribbon-btn {
+      font-family: var(--fd); font-size: 13px; letter-spacing: .12em;
+      padding: 10px 24px; border: 1.5px solid var(--blk);
+      color: var(--blk); background: transparent; cursor: none;
+      text-decoration: none; display: inline-block;
+      transition: background .25s, color .25s;
+    }
+    .cta-ribbon-btn:hover { background: var(--blk); color: var(--lim); }
+    #ribbon-close {
+      font-family: var(--fd); font-size: 18px; cursor: none;
+      color: var(--blk); background: none; border: none;
+      padding: 4px 8px; opacity: .6;
+      transition: opacity .2s;
+    }
+    #ribbon-close:hover { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       CLICK RIPPLE
+    ───────────────────────────────────────── */
+    .ripple-fx {
+      position: fixed; z-index: 9996;
+      border-radius: 50%; pointer-events: none;
+      border: 1.5px solid var(--lim);
+      animation: ripplePop .6s ease-out forwards;
+    }
+    @keyframes ripplePop {
+      from { width: 0px; height: 0px; opacity: 1; transform: translate(-50%,-50%); }
+      to   { width: 100px; height: 100px; opacity: 0; transform: translate(-50%,-50%); }
+    }
+
+    /* ─────────────────────────────────────────
+       HOVER IMAGE FOLLOWER
+    ───────────────────────────────────────── */
+    #img-follower {
+      position: fixed; z-index: 800; pointer-events: none;
+      width: 220px; height: 160px; overflow: hidden;
+      opacity: 0; transform: rotate(-4deg) scale(.8);
+      transition: opacity .3s, transform .3s var(--ease-out);
+      border: 1px solid var(--brd);
+    }
+    #img-follower.show {
+      opacity: 1; transform: rotate(-2deg) scale(1);
+    }
+    #img-follower-inner {
+      width: 100%; height: 100%;
+      background: var(--drk);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--fd); font-size: 14px; letter-spacing: .15em;
+      color: var(--mut);
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION TRANSITION LINES
+    ───────────────────────────────────────── */
+    .sec-line-reveal {
+      height: 1px; background: var(--brd);
+      transform-origin: left; transform: scaleX(0);
+      transition: transform 1.2s var(--ease-out);
+    }
+    .sec-line-reveal.revealed { transform: scaleX(1); }
+
+    /* ─────────────────────────────────────────
+       ROTATING BADGE
+    ───────────────────────────────────────── */
+    .rotating-badge {
+      position: absolute; width: 90px; height: 90px;
+      right: 5%; top: 50%; transform: translateY(-50%);
+    }
+    .rotating-badge svg { animation: rotateBadge 8s linear infinite; }
+    @keyframes rotateBadge { to { transform: rotate(360deg); } }
+
+    /* ─────────────────────────────────────────
+       NOISE OVERLAY ANIMATED
+    ───────────────────────────────────────── */
+    .noise-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 120px;
+      opacity: .03;
+      animation: grain .5s steps(1) infinite;
+    }
+
+    /* ─────────────────────────────────────────
+       SLIDE-IN PANELS (mobile nav style)
+    ───────────────────────────────────────── */
+    #mobile-menu {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 900;
+      width: min(360px, 90vw); background: var(--off);
+      border-left: 1px solid var(--brd);
+      transform: translateX(100%);
+      transition: transform .7s var(--ease-out);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 60px 48px;
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    .mmlink {
+      font-family: var(--fd); font-size: 42px; letter-spacing: .03em;
+      color: var(--mut); text-decoration: none;
+      display: block; margin-bottom: 8px;
+      transition: color .25s, transform .25s;
+      overflow: hidden;
+    }
+    .mmlink:hover { color: var(--wht); transform: translateX(12px); }
+    #menu-toggle {
+      display: none; cursor: none;
+      background: none; border: none; color: var(--wht);
+      font-family: var(--fd); font-size: 13px; letter-spacing: .12em;
+    }
+    @media(max-width:960px){
+      #menu-toggle { display: block; }
+    }
+    #menu-overlay {
+      position: fixed; inset: 0; z-index: 899;
+      background: rgba(0,0,0,.6); opacity: 0;
+      pointer-events: none; transition: opacity .4s;
+    }
+    #menu-overlay.visible { opacity: 1; pointer-events: all; }
+
+    /* ─────────────────────────────────────────
+       BLOB MORPHING BG
+    ───────────────────────────────────────── */
+    .blob-bg {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%; filter: blur(80px); opacity: .04;
+      animation: blobMove 12s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 400px; height: 400px; background: var(--lim); top: -100px; left: -100px; animation-duration: 10s; }
+    .blob-2 { width: 300px; height: 300px; background: var(--red); bottom: -80px; right: 10%; animation-duration: 14s; animation-delay: -5s; }
+    @keyframes blobMove {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(60px,40px) scale(1.15); }
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER BIG TEXT — diagonal sweep hover
+    ───────────────────────────────────────── */
+    .fbig { cursor: none; }
+    .fwm { transition: letter-spacing .5s var(--ease-out); }
+    .fbig:hover .fwm { letter-spacing: .08em; }
+
+    /* ─────────────────────────────────────────
+       PRICING CARD GLOW
+    ───────────────────────────────────────── */
+    .pl {
+      position: relative; overflow: hidden;
+      transition: transform .4s var(--ease-out), box-shadow .4s;
+    }
+    .pl:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 80px rgba(0,0,0,.4), 0 0 0 1px var(--brd);
+    }
+    .pl.ft:hover {
+      box-shadow: 0 30px 80px rgba(200,241,53,.12), 0 0 0 1px var(--lim);
+    }
+
+    /* ─────────────────────────────────────────
+       TYPED CURSOR in hero sub
+    ───────────────────────────────────────── */
+    .typed-cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--lim); vertical-align: middle;
+      margin-left: 3px;
+      animation: blink .8s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ─────────────────────────────────────────
+       VIDEO LIGHTBOX (fake — shows modal)
+    ───────────────────────────────────────── */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 9500;
+      background: rgba(0,0,0,.92);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .4s;
+    }
+    #lightbox.open { opacity: 1; pointer-events: all; }
+    .lb-inner {
+      border: 1px solid var(--brd); background: var(--off);
+      padding: 60px; text-align: center; max-width: 540px;
+      position: relative;
+    }
+    .lb-title { font-family: var(--fd); font-size: 28px; letter-spacing: .06em; margin-bottom: 16px; }
+    .lb-sub { font-size: 14px; color: var(--mut); margin-bottom: 32px; line-height: 1.7; }
+    #lb-close {
+      position: absolute; top: 20px; right: 20px;
+      font-family: var(--fd); font-size: 20px; cursor: none;
+      background: none; border: none; color: var(--mut);
+      transition: color .2s;
+    }
+    #lb-close:hover { color: var(--wht); }
+    .play-btn-wrap {
+      display: inline-flex; align-items: center; gap: 12px;
+      cursor: none;
+    }
+    .play-btn {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 1.5px solid var(--lim);
+      display: flex; align-items: center; justify-content: center;
+      cursor: none;
+      transition: background .3s, transform .3s;
+    }
+    .play-btn:hover { background: var(--lim); transform: scale(1.08); }
+    .play-btn svg { transition: fill .3s; }
+    .play-btn:hover svg { fill: var(--blk); }
+
+  </style>
+</head>
+<body>
+
+<!-- PAGE TRANSITION CURTAIN -->
+<div id="page-curtain">
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+  <div class="curtain-panel"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- FLOATING PARTICLES -->
+<div id="particles"></div>
+
+<!-- IMAGE FOLLOWER -->
+<div id="img-follower"><div id="img-follower-inner">HOVER →</div></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Product demo">
+  <div class="lb-inner">
+    <button id="lb-close" aria-label="Close">✕</button>
+    <div class="lb-title">SEE IT IN ACTION</div>
+    <p class="lb-sub">Spark Studio transforms your brand from concept to publish-ready in under 60 seconds.</p>
+    <div class="play-btn-wrap">
+      <div class="play-btn" aria-label="Play demo video">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="var(--lim)"><path d="M4 3l14 7-14 7V3z"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA RIBBON -->
+<div id="cta-ribbon">
+  <span class="cta-ribbon-text">🚀 Free trial — no card required. Start building your brand today.</span>
+  <div style="display:flex;align-items:center;gap:16px">
+    <a href="#" class="cta-ribbon-btn"><span>Start Free →</span></a>
+    <button id="ribbon-close" aria-label="Dismiss">✕</button>
+  </div>
+</div>
+
+<!-- MOBILE MENU OVERLAY -->
+<div id="menu-overlay"></div>
+<div id="mobile-menu" aria-hidden="true">
+  <div style="margin-bottom:48px">
+    <div class="nlogo" style="font-size:18px"><span class="nmark"></span>SPARK STUDIO</div>
+  </div>
+  <a href="#features" class="mmlink">Features</a>
+  <a href="#pricing" class="mmlink">Pricing</a>
+  <a href="#blog" class="mmlink">Journal</a>
+  <a href="#reviews" class="mmlink">Reviews</a>
+  <a href="#analytics" class="mmlink">Analytics</a>
+  <div style="margin-top:40px">
+    <a href="#" class="bp bps" style="width:100%;text-align:center"><span>Start Free →</span></a>
+  </div>
+</div>
+
+<!-- SECTION INDICATOR -->
+<div id="sec-indicator" aria-hidden="true">
+  <div class="sid active" data-target="hero"><span class="sid-label">HERO</span></div>
+  <div class="sid" data-target="features"><span class="sid-label">FEATURES</span></div>
+  <div class="sid" data-target="pricing"><span class="sid-label">PRICING</span></div>
+  <div class="sid" data-target="blog"><span class="sid-label">JOURNAL</span></div>
+  <div class="sid" data-target="reviews"><span class="sid-label">REVIEWS</span></div>
+  <div class="sid" data-target="social"><span class="sid-label">COMMUNITY</span></div>
+  <div class="sid" data-target="analytics"><span class="sid-label">ANALYTICS</span></div>
+  <div class="sid" data-target="ais"><span class="sid-label">AI STRATEGY</span></div>
+</div>
+
+<!-- CURSORS -->
+<div id="cdot"></div>
+<div id="cring"></div>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="lw"><span>SPARK</span></div>
+  <div class="lw"><span>STUDIO</span></div>
+  <div class="lbar-wrap"><div class="lbar" id="lbar"></div></div>
+  <div class="lpct"><span>Loading</span><span id="lpct">0%</span></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" class="nlogo" aria-label="Spark Studio home">
+    <span class="nmark" aria-hidden="true"></span>SPARK STUDIO
+  </a>
+  <ul class="nlinks" role="navigation" aria-label="Main navigation">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#blog">Journal</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#analytics">Analytics</a></li>
+  </ul>
+  <div class="ncta-wrap">
+    <a href="#" class="ncta" onclick="trackEvent('Nav','click','start-free')">
+      <span>Start Free</span>
+    </a>
+  </div>
+  <button id="menu-toggle" aria-label="Open menu">MENU</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-labelledby="heroh1">
+  <div class="blob-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+  <div class="hgrid hgrid-parallax" aria-hidden="true"></div>
+  <div class="hbrow">AI-powered creative platform — Est. 2024</div>
+  <h1 class="hh" id="heroh1">
+    <span class="split-wrap"><span class="split-inner glitch-hover" data-text="YOUR" style="transition-delay:.05s">YOUR</span></span>
+    <span class="split-wrap"><span class="split-inner ho glitch-hover" data-text="BRAND" style="transition-delay:.15s">BRAND</span></span>
+    <span class="split-wrap"><span class="split-inner hl glitch-hover" data-text="IGNITED" style="transition-delay:.25s">IGNITED</span></span>
+  </h1>
+  <div class="hbot">
+    <p class="hdesc fade-left" style="transition-delay:.4s">
+      AI creative tools built for entrepreneurs who refuse to look small. Design, brand, and publish — faster than ever before.
+    </p>
+    <div class="hstats fade-up" style="transition-delay:.5s">
+      <div>
+        <div class="hsn">48K+</div>
+        <div class="hsl">Active creators</div>
+      </div>
+      <div>
+        <div class="hsn">2M+</div>
+        <div class="hsl">Designs made</div>
+      </div>
+      <div>
+        <div class="hsn">4.9★</div>
+        <div class="hsl">Rating</div>
+      </div>
+    </div>
+    <div class="hacts fade-up" style="transition-delay:.55s">
+      <div class="mag-btn-wrap mag-zone">
+        <a href="#" class="bp bps" onclick="trackEvent('Hero','click','start-free')"><span>Start Free — No Card</span></a>
+      </div>
+      <div class="mag-btn-wrap mag-zone">
+        <a href="#" class="bp bpg" id="hero-watch-btn" onclick="event.preventDefault();document.getElementById('lightbox').classList.add('open')"><span>▶ Watch Demo</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="htick" aria-hidden="true"><div class="mt" id="hb"></div></div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" aria-labelledby="feath2">
+  <div style="padding:80px 5% 60px">
+    <div class="sec-row">
+      <div>
+        <div class="sl fade-left">01 — Features</div>
+        <h2 class="bh" id="feath2">
+          <span class="split-wrap"><span class="split-inner">WHAT WE</span></span>
+          <span class="split-wrap"><span class="split-inner ac">BUILD</span></span>
+          <span class="split-wrap"><span class="split-inner ou">FOR YOU</span></span>
+        </h2>
+      </div>
+      <p class="sec-body-text fade-left">Six tools that replace your entire creative stack — powered by AI trained on millions of brand identities.</p>
+    </div>
+  </div>
+  <div class="fg">
+    <div class="fc fade-up" style="transition-delay:.05s"><span class="fi">01</span><span class="fic-glyph" aria-hidden="true">✦</span><div class="fn">AI BRAND<br>BUILDER</div><p class="fd2">Answer 5 questions. Get a complete brand kit — logo, palette, typography — in 60 seconds.</p><span class="arr" aria-hidden="true">↗</span></div>
+    <div class="fc fade-up" style="transition-delay:.1s"><span class="fi">02</span><span class="fic-glyph" aria-hidden="true">◈</span><div class="fn">SOCIAL<br>CONTENT STUDIO</div><p class="fd2">Design posts, reels, and banners sized perfectly for every platform. Schedule. Publish. Done.</p><span class="arr" aria-hidden="true">↗</span></div>
+    <div class="fc fade-up" style="transition-delay:.15s"><span class="fi">03</span><span class="fic-glyph" aria-hidden="true">⟳</span><div class="fn">SMART<br>RESIZE</div><p class="fd2">One design. Every format. AI repositions all elements automatically across all platforms.</p><span class="arr" aria-hidden="true">↗</span></div>
+    <div class="fc fade-up" style="transition-delay:.2s"><span class="fi">04</span><span class="fic-glyph" aria-hidden="true">⬡</span><div class="fn">TEAM<br>WORKSPACES</div><p class="fd2">Invite collaborators, lock brand elements, manage approvals — everyone stays on-brand.</p><span class="arr" aria-hidden="true">↗</span></div>
+    <div class="fc fade-up" style="transition-delay:.25s"><span class="fi">05</span><span class="fic-glyph" aria-hidden="true">◻</span><div class="fn">ASSET<br>LIBRARY</div><p class="fd2">Cloud-stored photos, videos, fonts, and icons. Connected to Dropbox and Google Drive.</p><span class="arr" aria-hidden="true">↗</span></div>
+    <div class="fc fade-up" style="transition-delay:.3s"><span class="fi">06</span><span class="fic-glyph" aria-hidden="true">⚡</span><div class="fn">ONE-CLICK<br>CAMPAIGNS</div><p class="fd2">One AI prompt. A full multi-channel campaign — ads, emails, social, landing pages — instantly.</p><span class="arr" aria-hidden="true">↗</span></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="tstrip inv" aria-hidden="true"><div class="mt" id="mb"></div></div>
+
+<!-- HORIZONTAL SCROLL SHOWCASE -->
+<section id="hscroll-section" aria-label="Platform capabilities showcase">
+  <div class="hscroll-intro">
+    <div class="sl fade-left">✦ — Platform Capabilities</div>
+    <p style="font-family:var(--fd);font-size:clamp(32px,5vw,64px);color:var(--wht);letter-spacing:.02em;line-height:.95" class="split-wrap"><span class="split-inner">DRAG TO EXPLORE</span></p>
+  </div>
+  <div style="position:relative;overflow:hidden;cursor:grab" id="hscroll-container">
+    <div class="hscroll-track" id="hscroll-track">
+      <div class="hscroll-card noise-card">
+        <span class="hsc-num">01</span>
+        <div class="hsc-label">Brand Intelligence</div>
+        <div class="hsc-title">AI READS YOUR<br>MARKET</div>
+        <p class="hsc-desc">Our model analyses 12M+ brand identities to position yours with surgical precision.</p>
+      </div>
+      <div class="hscroll-card noise-card">
+        <span class="hsc-num">02</span>
+        <div class="hsc-label">Speed</div>
+        <div class="hsc-title">60-SECOND<br>BRAND KIT</div>
+        <p class="hsc-desc">From zero to full brand identity — logo, palette, typography, voice — in under a minute.</p>
+      </div>
+      <div class="hscroll-card noise-card">
+        <span class="hsc-num">03</span>
+        <div class="hsc-label">Consistency</div>
+        <div class="hsc-title">EVERY FORMAT.<br>ONE CLICK.</div>
+        <p class="hsc-desc">Smart Resize auto-reformats your design across 60+ social and print dimensions.</p>
+      </div>
+      <div class="hscroll-card noise-card">
+        <span class="hsc-num">04</span>
+        <div class="hsc-label">Collaboration</div>
+        <div class="hsc-title">TEAMS STAY<br>ON-BRAND</div>
+        <p class="hsc-desc">Lock brand elements, manage approvals, and give your whole team one creative home.</p>
+      </div>
+      <div class="hscroll-card noise-card">
+        <span class="hsc-num">05</span>
+        <div class="hsc-label">Publishing</div>
+        <div class="hsc-title">PUBLISH<br>EVERYWHERE</div>
+        <p class="hsc-desc">Connect Instagram, Facebook, LinkedIn, and TikTok. Schedule and publish in one go.</p>
+      </div>
+      <div class="hscroll-card noise-card" style="background:var(--lim);border-right:none">
+        <span class="hsc-num" style="color:rgba(0,0,0,.12)">→</span>
+        <div class="hsc-label" style="color:rgba(0,0,0,.5)">Ready?</div>
+        <div class="hsc-title" style="color:var(--blk)">START FOR<br>FREE TODAY</div>
+        <a href="#pricing" class="bp bps" style="margin-top:16px;display:inline-block"><span>See Pricing</span></a>
+      </div>
+    </div>
+    <div class="hscroll-drag-hint">Drag to explore <span class="hscroll-arrow">→</span></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" aria-labelledby="priceh2">
+  <div style="padding:80px 5% 60px">
+    <div class="sec-row">
+      <div>
+        <div class="sl fade-left">02 — Pricing</div>
+        <h2 class="bh" id="priceh2">
+          <span class="split-wrap"><span class="split-inner">SIMPLE</span></span>
+          <span class="split-wrap"><span class="split-inner ou">HONEST</span></span>
+          <span class="split-wrap"><span class="split-inner ac">PRICING</span></span>
+        </h2>
+      </div>
+      <p class="sec-body-text fade-left">No agency retainers. No hidden fees. Start free, scale when ready.</p>
+    </div>
+  </div>
+  <div class="pr">
+    <div class="pl fade-up" style="transition-delay:.05s">
+      <div class="ptier">Starter</div>
+      <div class="ppr"><sup>$</sup>0<sub>/mo</sub></div>
+      <p class="ptag">For individuals building their first brand.</p>
+      <div class="psep"></div>
+      <ul class="pperks">
+        <li><span class="pck">✓</span> 5 active projects</li>
+        <li><span class="pck">✓</span> 500+ free templates</li>
+        <li><span class="pck">✓</span> Basic AI tools (10/mo)</li>
+        <li><span class="pck">✓</span> 2GB storage</li>
+        <li><span class="px">✗</span> Brand Kit</li>
+        <li><span class="px">✗</span> Team workspace</li>
+      </ul>
+      <div class="pbw"><a href="#" class="pbt pbd" onclick="trackEvent('Pricing','click','starter')"><span>Get Started Free</span></a></div>
+    </div>
+    <div class="pl ft fade-up" style="transition-delay:.1s">
+      <div class="phot">POPULAR</div>
+      <div class="ptier">Creator</div>
+      <div class="ppr"><sup>$</sup>12<sub>/mo</sub></div>
+      <p class="ptag">For growing businesses and freelancers.</p>
+      <div class="psep"></div>
+      <ul class="pperks">
+        <li><span class="pck">✓</span> Unlimited projects</li>
+        <li><span class="pck">✓</span> 5,000+ premium templates</li>
+        <li><span class="pck">✓</span> Unlimited AI generation</li>
+        <li><span class="pck">✓</span> Brand Kit — 1 brand</li>
+        <li><span class="pck">✓</span> 50GB storage</li>
+        <li><span class="pck">✓</span> Smart Resize &amp; Campaigns</li>
+      </ul>
+      <div class="pbw"><a href="#" class="pbt" style="border-color:var(--blk);color:var(--blk);background:transparent;" onclick="trackEvent('Pricing','click','creator')"><span>Start 14-Day Trial</span></a></div>
+    </div>
+    <div class="pl fade-up" style="transition-delay:.15s">
+      <div class="ptier">Business</div>
+      <div class="ppr"><sup>$</sup>29<sub>/user/mo</sub></div>
+      <p class="ptag">For teams designing at scale.</p>
+      <div class="psep"></div>
+      <ul class="pperks">
+        <li><span class="pck">✓</span> Everything in Creator</li>
+        <li><span class="pck">✓</span> Unlimited Brand Kits</li>
+        <li><span class="pck">✓</span> Team workspaces &amp; approvals</li>
+        <li><span class="pck">✓</span> Advanced analytics</li>
+        <li><span class="pck">✓</span> 500GB shared storage</li>
+        <li><span class="pck">✓</span> Priority support</li>
+      </ul>
+      <div class="pbw"><a href="#" class="pbt pbd" onclick="trackEvent('Pricing','click','business')"><span>Talk to Sales</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" aria-labelledby="blogh2">
+  <div style="padding:80px 5% 60px">
+    <div class="sec-row">
+      <div>
+        <div class="sl fade-left">03 — Journal</div>
+        <h2 class="bh" id="blogh2">
+          <span class="split-wrap"><span class="split-inner">TIPS &amp;</span></span>
+          <span class="split-wrap"><span class="split-inner ou">TRENDS</span></span>
+        </h2>
+      </div>
+    </div>
+  </div>
+  <div class="bg2">
+    <article class="bc fade-up" style="transition-delay:.05s" onclick="trackEvent('Blog','click','ai-branding')" aria-label="Article: How AI Is Changing Small Business Branding">
+      <div class="bth"><div class="bthb bt2"></div><span class="bthg" aria-hidden="true">🤖</span></div>
+      <div class="bbd">
+        <div class="bmt"><span class="bcat">AI &amp; Branding</span><span class="bdt">18 Mar 2025</span></div>
+        <h3 class="btit">HOW AI IS CHANGING SMALL BUSINESS BRANDING IN 2025</h3>
+        <p class="bsn">Generative AI tools are levelling the playing field — entrepreneurs are building world-class brand identities in hours, not months.</p>
+        <a href="#" class="brd2" aria-label="Read AI branding article">Read Article →</a>
+      </div>
+    </article>
+    <article class="bc fade-up" style="transition-delay:.1s" onclick="trackEvent('Blog','click','content-calendar')" aria-label="Article: The 30-Day Content Calendar">
+      <div class="bth"><div class="bthb bt1"></div><span class="bthg" aria-hidden="true">📅</span></div>
+      <div class="bbd">
+        <div class="bmt"><span class="bcat">Social Media</span><span class="bdt">11 Mar 2025</span></div>
+        <h3 class="btit">THE 30-DAY CONTENT CALENDAR FOR SMALL BUSINESSES</h3>
+        <p class="bsn">Stop winging it. Plan a full month of content in under two hours with this free template and guide.</p>
+        <a href="#" class="brd2" aria-label="Read content calendar article">Read Article →</a>
+      </div>
+    </article>
+    <article class="bc fade-up" style="transition-delay:.15s" onclick="trackEvent('Blog','click','colour-psychology')" aria-label="Article: Colour Psychology">
+      <div class="bth"><div class="bthb bt3"></div><span class="bthg" aria-hidden="true">🎨</span></div>
+      <div class="bbd">
+        <div class="bmt"><span class="bcat">Design Theory</span><span class="bdt">04 Mar 2025</span></div>
+        <h3 class="btit">COLOUR PSYCHOLOGY: WHAT YOUR PALETTE SAYS ABOUT YOU</h3>
+        <p class="bsn">The colours you choose trigger emotional responses before a single word is read. Here is what to pick — and why.</p>
+        <a href="#" class="brd2" aria-label="Read colour psychology article">Read Article →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" aria-labelledby="revh2">
+  <div style="padding:80px 5% 60px">
+    <div class="sec-row">
+      <div>
+        <div class="sl fade-left">04 — Reviews</div>
+        <h2 class="bh" id="revh2">
+          <span class="split-wrap"><span class="split-inner">REAL</span></span>
+          <span class="split-wrap"><span class="split-inner ac">RESULTS</span></span>
+        </h2>
+      </div>
+      <p class="sec-body-text fade-left">From solo founders to fast-growing teams — what our creators say.</p>
+    </div>
+  </div>
+  <div class="rg">
+    <div class="rc fade-up" style="transition-delay:.05s"><span class="rqm" aria-hidden="true">"</span><div class="rst" aria-label="5 stars">★★★★★</div><p class="rtxt">I launched my bakery brand in a single weekend. My logo, colours, and packaging all look cohesive. Customers think I hired a branding agency.</p><div class="rauth"><div class="rin" aria-hidden="true">T</div><div><div class="rn">TALIA OSEI</div><div class="rr">Founder, Golden Crumb Bakery</div></div></div></div>
+    <div class="rc fade-up" style="transition-delay:.1s"><span class="rqm" aria-hidden="true">"</span><div class="rst" aria-label="5 stars">★★★★★</div><p class="rtxt">Smart Resize alone is worth the subscription. I design once and it automatically reformats for every platform. My content output has tripled.</p><div class="rauth"><div class="rin" aria-hidden="true">M</div><div><div class="rn">MARCUS DEY</div><div class="rr">Social Media Manager</div></div></div></div>
+    <div class="rc fade-up" style="transition-delay:.15s"><span class="rqm" aria-hidden="true">"</span><div class="rst" aria-label="5 stars">★★★★★</div><p class="rtxt">Finally a design tool that understands small business needs. Clean, fast, beautiful design — every single time.</p><div class="rauth"><div class="rin" aria-hidden="true">R</div><div><div class="rn">ROSA KIM</div><div class="rr">E-commerce Entrepreneur</div></div></div></div>
+    <div class="rc fade-up" style="transition-delay:.2s"><span class="rqm" aria-hidden="true">"</span><div class="rst" aria-label="4 stars">★★★★☆</div><p class="rtxt">Our team of 6 all work in the same workspace. Brand consistency used to be a nightmare — now every piece looks like one designer made it.</p><div class="rauth"><div class="rin" aria-hidden="true">N</div><div><div class="rn">NADIA FERREIRA</div><div class="rr">Creative Lead, Driftwood Agency</div></div></div></div>
+    <div class="rc fade-up" style="transition-delay:.25s"><span class="rqm" aria-hidden="true">"</span><div class="rst" aria-label="5 stars">★★★★★</div><p class="rtxt">I used to spend £400 a month on a freelance designer. Spark Studio does the same quality at a fraction of the cost. Genuinely impressive.</p><div class="rauth"><div class="rin" aria-hidden="true">J</div><div><div class="rn">JAMES WHITFIELD</div><div class="rr">Restaurant Owner, London</div></div></div></div>
+    <div class="rc fade-up" style="transition-delay:.3s"><span class="rqm" aria-hidden="true">"</span><div class="rst" aria-label="5 stars">★★★★★</div><p class="rtxt">I am a therapist, not a designer. Spark Studio made it effortless to create my graphics, cards, and Instagram content. I actually enjoy it.</p><div class="rauth"><div class="rin" aria-hidden="true">A</div><div><div class="rn">AMARA SOLIS</div><div class="rr">Wellness Practitioner</div></div></div></div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social" aria-labelledby="socialh2">
+  <div style="padding:100px 5%">
+    <div class="si">
+      <div>
+        <div class="sl fade-left">05 — Community</div>
+        <h2 class="sh2">
+          <span class="split-wrap"><span class="split-inner">FOLLOW</span></span>
+          <span class="split-wrap"><span class="split-inner">THE</span></span>
+          <span class="split-wrap"><span class="split-inner" style="color:var(--lim)">SPARK</span></span>
+        </h2>
+        <p class="ssub fade-left">Daily design inspiration, tutorials, and creator spotlights. 200K+ small business owners already in our community.</p>
+        <div class="sbtns fade-up">
+          <a href="https://facebook.com/sparkstudioio" target="_blank" rel="noopener noreferrer" class="slnk" onclick="trackEvent('Social','click','facebook')" aria-label="Follow Spark Studio on Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://twitter.com/sparkstudio" target="_blank" rel="noopener noreferrer" class="slnk" onclick="trackEvent('Social','click','twitter')" aria-label="Follow Spark Studio on X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>Twitter / X</span>
+          </a>
+          <a href="https://instagram.com/sparkstudioio" target="_blank" rel="noopener noreferrer" class="slnk" onclick="trackEvent('Social','click','instagram')" aria-label="Follow Spark Studio on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+      <div class="scounts fade-up" style="transition-delay:.1s">
+        <div class="sct"><div class="sctp">Instagram</div><div class="sctn">142K</div><div class="sctl">Followers</div></div>
+        <div class="sct"><div class="sctp">Facebook</div><div class="sctn">84K</div><div class="sctl">Followers</div></div>
+        <div class="sct"><div class="sctp">Twitter / X</div><div class="sctn">38K</div><div class="sctl">Followers</div></div>
+        <div class="sct"><div class="sctp">Community</div><div class="sctn">210K</div><div class="sctl">Total reach</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" aria-labelledby="analyticsh2">
+  <div style="padding:80px 5% 60px">
+    <div class="sec-row">
+      <div>
+        <div class="sl fade-left">06 — Analytics</div>
+        <h2 class="bh" id="analyticsh2">
+          <span class="split-wrap"><span class="split-inner">LIVE</span></span>
+          <span class="split-wrap"><span class="split-inner ou">TRAFFIC</span></span>
+          <span class="split-wrap"><span class="split-inner ac">METRICS</span></span>
+        </h2>
+      </div>
+      <p class="sec-body-text fade-left">Powered by Google Analytics GA4. Real-time performance for sparkstudio.io.</p>
+    </div>
+  </div>
+  <div class="am">
+    <div class="ac scale-in" style="transition-delay:.05s"><div class="al">Page Views</div><div class="av">86.4K</div><div class="atr tup">▲ +22.1% vs prior month</div></div>
+    <div class="ac scale-in" style="transition-delay:.1s"><div class="al">Bounce Rate</div><div class="av">31.4%</div><div class="atr tup">▼ −5.8% improved</div></div>
+    <div class="ac scale-in" style="transition-delay:.15s"><div class="al">Avg. Session</div><div class="av">3:52</div><div class="atr tup">▲ +14.3% vs prior month</div></div>
+    <div class="ac scale-in" style="transition-delay:.2s"><div class="al">New Users</div><div class="av">24.6K</div><div class="atr tup">▲ +31.0% vs prior month</div></div>
+  </div>
+  <div class="cw fade-up" style="transition-delay:.1s">
+    <div class="ch2">
+      <div class="ct">MONTHLY TRAFFIC — AUG 2024 → MAR 2025</div>
+      <div class="cl">
+        <div class="cli"><div class="csq" style="background:var(--lim)"></div>Page Views</div>
+        <div class="cli"><div class="csq" style="background:rgba(245,242,236,.2)"></div>Sessions</div>
+      </div>
+    </div>
+    <div class="bars" id="bars" aria-label="Monthly traffic bar chart"></div>
+    <div style="display:flex;gap:8px;margin-top:10px" id="blbls"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="tstrip" aria-hidden="true"><div class="mt" id="bb"></div></div>
+
+<!-- AI SECTION -->
+<section id="ais" aria-labelledby="aish2">
+  <div style="padding:80px 5% 100px">
+    <div class="sec-row">
+      <div>
+        <div class="sl fade-left">07 — AI Strategy</div>
+        <h2 class="bh" id="aish2">
+          <span class="split-wrap"><span class="split-inner">AI-DRIVEN</span></span>
+          <span class="split-wrap"><span class="split-inner ac">SEO &amp;</span></span>
+          <span class="split-wrap"><span class="split-inner ou">CONTENT</span></span>
+        </h2>
+      </div>
+      <p class="sec-body-text fade-left">AI keyword research and content scoring maximise organic search reach and digital marketing performance.</p>
+    </div>
+    <div class="ain">
+      <div class="fade-left">
+        <div class="kwsl">AI-Generated Keyword Priorities</div>
+        <div class="kwc">
+          <span class="kt kh"><span>AI design tool for business</span></span>
+          <span class="kt kh"><span>brand builder online free</span></span>
+          <span class="kt kh"><span>small business branding software</span></span>
+          <span class="kt km"><span>AI logo generator</span></span>
+          <span class="kt km"><span>social media design tool</span></span>
+          <span class="kt km"><span>content creator for entrepreneurs</span></span>
+          <span class="kt kl"><span>canva alternative 2025</span></span>
+          <span class="kt kl"><span>free brand kit online</span></span>
+          <span class="kt kl"><span>startup visual identity tool</span></span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase"><span class="line-draw" style="width:20px;height:1px;background:var(--lim);display:inline-block"></span>High volume — 1M+ searches/mo</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase"><span class="line-draw" style="width:20px;height:1px;background:var(--wht);display:inline-block;transition-delay:.1s"></span>Medium volume — 100K–500K/mo</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase"><span class="line-draw" style="width:20px;height:1px;background:var(--brd);display:inline-block;transition-delay:.2s"></span>Long-tail — 10K–100K/mo</div>
+        </div>
+      </div>
+      <div class="aterm fade-up" style="transition-delay:.1s">
+        <div class="tbar">
+          <div style="display:flex;gap:5px">
+            <div class="tdot" style="background:#ff5f57"></div>
+            <div class="tdot" style="background:#febc2e"></div>
+            <div class="tdot" style="background:#28c840"></div>
+          </div>
+          <span class="ttit">AI Content Optimisation — sparkstudio.io</span>
+        </div>
+        <div class="tr"><div class="tico" aria-hidden="true">🎯</div><div><div class="tkey">H1 Keyword Alignment</div><div class="tval">Include "small business" + "AI" in H1 — estimated +41% organic CTR.</div><div class="sln"><div class="slf" data-w="92"></div></div><div class="smeta">Impact Score — 92/100</div></div></div>
+        <div class="tr"><div class="tico" aria-hidden="true">🔗</div><div><div class="tkey">Internal Link Structure</div><div class="tval">Add 4–6 contextual links between blog and feature pages to improve crawl depth.</div><div class="sln"><div class="slf" data-w="85"></div></div><div class="smeta">Impact Score — 85/100</div></div></div>
+        <div class="tr"><div class="tico" aria-hidden="true">🖼</div><div><div class="tkey">Alt Text Coverage</div><div class="tval">All images carry descriptive alt attributes — full image SEO compliance.</div><div class="sln"><div class="slf" data-w="79"></div></div><div class="smeta">Impact Score — 79/100</div></div></div>
+        <div class="tr"><div class="tico" aria-hidden="true">⚡</div><div><div class="tkey">Core Web Vitals</div><div class="tval">Async scripts + preconnect hints keep LCP under 1.8s, CLS near zero.</div><div class="sln"><div class="slf" data-w="88"></div></div><div class="smeta">Impact Score — 88/100</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fbig">
+    <div class="fwm">
+      <span class="fwo">SPARK</span>
+      <span class="fwl">STUDIO</span>
+    </div>
+  </div>
+  <div class="fcols">
+    <div>
+      <a href="#" class="nlogo" style="text-decoration:none" aria-label="Spark Studio"><span class="nmark" aria-hidden="true"></span>SPARK STUDIO</a>
+      <p class="ftag">AI-powered creative tools for small businesses who refuse to look small.</p>
+    </div>
+    <div class="fcol">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#">Templates</a></li>
+        <li><a href="#">Mobile App</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#blog">Journal</a></li>
+        <li><a href="#">Help Centre</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 SPARK STUDIO INC. ALL RIGHTS RESERVED.</span>
+    <span>DIGITAL MARKETING ASSIGNMENT — ACADEMIC USE</span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════ */
+const dot = document.getElementById('cdot');
+const ring = document.getElementById('cring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top  = my + 'px';
+
+  // Move image follower
+  const imgF = document.getElementById('img-follower');
+  imgF.style.left = (mx + 20) + 'px';
+  imgF.style.top  = (my - 80) + 'px';
+});
+
+// Ring lag
+(function animRing(){
+  rx += (mx - rx) * .09;
+  ry += (my - ry) * .09;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+// Hover states
+document.querySelectorAll('a,button,.fc,.bc,.rc,.ac,.sct,.pl,.hscroll-card').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
+});
+document.querySelectorAll('p, .bsn, .rtxt, .hdesc, .ssub, .ptag, .tval, .fd2').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('ch-text'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('ch-text'));
+});
+
+/* ═══════════════════════════════════════════
+   CLICK RIPPLE
+═══════════════════════════════════════════ */
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'ripple-fx';
+  r.style.left = e.clientX + 'px';
+  r.style.top  = e.clientY + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 650);
+});
+
+/* ═══════════════════════════════════════════
+   SCROLL PROGRESS BAR
+═══════════════════════════════════════════ */
+const progressEl = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  progressEl.style.width = pct + '%';
+}, { passive: true });
+
+/* ═══════════════════════════════════════════
+   SECTION INDICATOR
+═══════════════════════════════════════════ */
+const sids = document.querySelectorAll('.sid');
+const sections = ['hero','features','pricing','blog','reviews','social','analytics','ais'];
+
+function updateIndicator() {
+  const y = window.scrollY + window.innerHeight / 2;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.offsetTop, bot = top + el.offsetHeight;
+    sids[i].classList.toggle('active', y >= top && y < bot);
+  });
+}
+window.addEventListener('scroll', updateIndicator, { passive: true });
+sids.forEach(sid => {
+  sid.addEventListener('click', () => {
+    const target = document.getElementById(sid.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+/* ═══════════════════════════════════════════
+   MAGNETIC BUTTONS
+═══════════════════════════════════════════ */
+document.querySelectorAll('.mag-zone').forEach(zone => {
+  const btn = zone.querySelector('.bp, .ncta');
+  if (!btn) return;
+  zone.addEventListener('mousemove', e => {
+    const rect = zone.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) * .35;
+    const dy = (e.clientY - cy) * .35;
+    btn.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+  zone.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
+/* ═══════════════════════════════════════════
+   TEXT SCRAMBLE
+═══════════════════════════════════════════ */
+const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789✦◈';
+function scramble(el, original, duration = 600) {
+  let start = null;
+  const totalFrames = duration / 16;
+  function frame(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const revealCount = Math.floor(progress * original.length);
+    let out = '';
+    for (let i = 0; i < original.length; i++) {
+      if (i < revealCount || original[i] === ' ') {
+        out += original[i];
+      } else {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+    el.textContent = out;
+    if (progress < 1) requestAnimationFrame(frame);
+    else el.textContent = original;
+  }
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll('.fn, .hsc-title, .btit').forEach(el => {
+  const original = el.textContent;
+  el.addEventListener('mouseenter', () => scramble(el, original));
+});
+
+/* ═══════════════════════════════════════════
+   FLOATING PARTICLES
+═══════════════════════════════════════════ */
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 3 + 1;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random() * 100}%;
+    animation-duration:${Math.random() * 12 + 8}s;
+    animation-delay:${Math.random() * 10}s;
+  `;
+  particlesEl.appendChild(p);
+}
+
+/* ═══════════════════════════════════════════
+   LOADER
+═══════════════════════════════════════════ */
+const lbar = document.getElementById('lbar');
+const lpct = document.getElementById('lpct');
+const loader = document.getElementById('loader');
+let progress = 0;
+const lInt = setInterval(() => {
+  progress += Math.random() * 12 + 4;
+  if (progress >= 100) {
+    progress = 100;
+    clearInterval(lInt);
+    lbar.style.width = '100%';
+    lpct.textContent = '100%';
+    setTimeout(() => {
+      loader.classList.add('done');
+      setTimeout(() => document.getElementById('nav').classList.add('visible'), 100);
+      triggerHeroReveals();
+    }, 400);
+  }
+  lbar.style.width = progress + '%';
+  lpct.textContent = Math.floor(progress) + '%';
+}, 70);
+
+/* ═══════════════════════════════════════════
+   HERO TEXT — trigger after loader finishes
+═══════════════════════════════════════════ */
+function triggerHeroReveals() {
+  document.querySelectorAll('#hero .split-wrap').forEach((el, i) => {
+    setTimeout(() => el.classList.add('reveal-in'), i * 120);
+  });
+  setTimeout(() => {
+    document.querySelectorAll('#hero .fade-left, #hero .fade-up').forEach(el => {
+      el.classList.add('reveal-in');
+    });
+    // Show CTA ribbon after 4s
+    setTimeout(() => {
+      document.getElementById('cta-ribbon').classList.add('visible');
+    }, 4000);
+  }, 300);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL OBSERVER
+═══════════════════════════════════════════ */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    if (el.classList.contains('fg') || el.classList.contains('bg2') ||
+        el.classList.contains('rg') || el.classList.contains('pr') ||
+        el.classList.contains('am') || el.classList.contains('scounts')) {
+      Array.from(el.children).forEach((child, i) => {
+        child.classList.add('fade-up');
+        setTimeout(() => child.classList.add('reveal-in'), i * 90);
+      });
+      revealObs.unobserve(el);
+      return;
+    }
+    el.classList.add('reveal-in');
+    revealObs.unobserve(el);
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.split-wrap, .fade-left, .fade-up, .scale-in, .line-draw').forEach(el => {
+  if (!el.closest('#hero')) revealObs.observe(el);
+});
+document.querySelectorAll('.fg, .bg2, .rg, .pr, .am, .scounts').forEach(el => {
+  revealObs.observe(el);
+});
+
+/* ═══════════════════════════════════════════
+   COUNTER ANIMATION
+═══════════════════════════════════════════ */
+function animateCounter(el, target, suffix = '', duration = 1400) {
+  const start = performance.now();
+  const update = ts => {
+    const p = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(ease * target) + suffix;
+    if (p < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const val = el.dataset.count;
+    const suf = el.dataset.suffix || '';
+    if (val) animateCounter(el, parseFloat(val), suf);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+// Tag hero stats for counter animation
+document.querySelectorAll('.hsn').forEach((el, i) => {
+  const text = el.textContent;
+  const vals = [48, 2, 4.9];
+  const sufs = ['K+', 'M+', '★'];
+  el.dataset.count = vals[i];
+  el.dataset.suffix = sufs[i];
+  el.textContent = '0' + sufs[i];
+  counterObs.observe(el);
+});
+
+/* ═══════════════════════════════════════════
+   AI SCORE BARS
+═══════════════════════════════════════════ */
+const termObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.slf').forEach((bar, i) => {
+      setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, i * 150 + 200);
+    });
+    termObs.unobserve(entry.target);
+  });
+}, { threshold: 0.3 });
+const termEl = document.querySelector('.aterm');
+if (termEl) termObs.observe(termEl);
+
+/* ═══════════════════════════════════════════
+   HERO PARALLAX
+═══════════════════════════════════════════ */
+const gridEl = document.querySelector('.hgrid-parallax');
+if (gridEl) {
+  window.addEventListener('scroll', () => {
+    gridEl.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }, { passive: true });
+}
+
+/* ═══════════════════════════════════════════
+   MARQUEE TICKERS
+═══════════════════════════════════════════ */
+const tickerWords = [
+  'AI Brand Builder','Smart Resize','One-Click Campaigns',
+  'Team Workspaces','Asset Library','Social Content Studio',
+  '48K Creators','2M Designs Made','4.9 Stars'
+];
+function buildMarquee(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  [...tickerWords, ...tickerWords].forEach(w => {
+    const s = document.createElement('span');
+    s.className = 'mi'; s.textContent = w;
+    el.appendChild(s);
+  });
+}
+buildMarquee('hb'); buildMarquee('mb'); buildMarquee('bb');
+
+/* ═══════════════════════════════════════════
+   BAR CHART
+═══════════════════════════════════════════ */
+const months  = ['Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const views   = [28,34,39,46,55,64,74,86];
+const sessions= [20,25,29,34,41,49,57,67];
+const maxV    = Math.max(...views);
+const barsEl  = document.getElementById('bars');
+const lblsEl  = document.getElementById('blbls');
+
+months.forEach((m, i) => {
+  const col = document.createElement('div');
+  col.className = 'bcl';
+  col.setAttribute('title', `${m}: ${views[i]}K views`);
+  const grp = document.createElement('div');
+  grp.className = 'bp2';
+  const b1 = document.createElement('div'); b1.className = 'b2 bl'; b1.style.height = `${(views[i]/maxV)*100}%`; b1.style.width = '12px';
+  const b2 = document.createElement('div'); b2.className = 'b2 bw'; b2.style.height = `${(sessions[i]/maxV)*100}%`; b2.style.width = '12px';
+  grp.append(b1, b2); col.appendChild(grp); barsEl.appendChild(col);
+  const l = document.createElement('div'); l.className = 'blbl'; l.textContent = m; l.style.flex='1'; l.style.textAlign='center';
+  lblsEl.appendChild(l);
+});
+
+const chartObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.b2').forEach((b, i) => {
+      const finalH = b.style.height; b.style.height = '0';
+      setTimeout(() => { b.style.transition = `height 0.7s cubic-bezier(0.16,1,0.3,1) ${i*40}ms`; b.style.height = finalH; }, 50);
+    });
+    chartObs.unobserve(entry.target);
+  });
+}, { threshold: 0.3 });
+const cwEl = document.querySelector('.cw');
+if (cwEl) chartObs.observe(cwEl);
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  document.getElementById('nav').style.borderBottomColor = y > 40 ? '#2a2a2a' : 'var(--brd)';
+  lastScroll = y;
+}, { passive: true });
+
+/* Section headings — horizontal slide */
+document.querySelectorAll('.sec-row .split-wrap').forEach((el, i) => {
+  const inner = el.querySelector('.split-inner');
+  if (!inner) return;
+  inner.style.transform = 'translateX(-60px)';
+  inner.style.opacity = '0';
+  inner.style.transition = `transform 0.9s cubic-bezier(0.16,1,0.3,1) ${i*0.1}s, opacity 0.7s ease ${i*0.1}s`;
+  const obs2 = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      inner.style.transform = 'translateX(0)'; inner.style.opacity = '1';
+      obs2.unobserve(el);
+    });
+  }, { threshold: 0.2 });
+  obs2.observe(el);
+});
+
+/* ═══════════════════════════════════════════
+   HORIZONTAL SCROLL (drag)
+═══════════════════════════════════════════ */
+const hCont = document.getElementById('hscroll-container');
+const hTrack = document.getElementById('hscroll-track');
+if (hCont && hTrack) {
+  let isDown = false, startX = 0, scrollLeft = 0;
+  hCont.addEventListener('mousedown', e => {
+    isDown = true; hCont.style.cursor = 'grabbing';
+    startX = e.pageX - hCont.offsetLeft;
+    scrollLeft = hCont.scrollLeft;
+  });
+  hCont.addEventListener('mouseleave', () => { isDown = false; hCont.style.cursor = 'grab'; });
+  hCont.addEventListener('mouseup', () => { isDown = false; hCont.style.cursor = 'grab'; });
+  hCont.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - hCont.offsetLeft;
+    hCont.scrollLeft = scrollLeft - (x - startX) * 1.4;
+  });
+  // Touch
+  let touchStartX = 0;
+  hCont.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; scrollLeft = hCont.scrollLeft; }, {passive:true});
+  hCont.addEventListener('touchmove', e => {
+    hCont.scrollLeft = scrollLeft - (e.touches[0].clientX - touchStartX);
+  }, {passive:true});
+  hCont.style.overflowX = 'auto'; hCont.style.scrollbarWidth = 'none';
+  hCont.style.msOverflowStyle = 'none';
+}
+
+/* ═══════════════════════════════════════════
+   3D TILT on review cards
+═══════════════════════════════════════════ */
+document.querySelectorAll('.rc').forEach(card => {
+  card.classList.add('tilt-card');
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top)  / rect.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x*8}deg) rotateX(${-y*8}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* ═══════════════════════════════════════════
+   CTA RIBBON CLOSE
+═══════════════════════════════════════════ */
+document.getElementById('ribbon-close').addEventListener('click', () => {
+  document.getElementById('cta-ribbon').classList.remove('visible');
+});
+
+/* ═══════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════ */
+document.getElementById('lb-close').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+/* ═══════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════ */
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuOverlay = document.getElementById('menu-overlay');
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    menuOverlay.classList.add('visible');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+  });
+  menuOverlay.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuOverlay.classList.remove('visible');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+  });
+  document.querySelectorAll('.mmlink').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuOverlay.classList.remove('visible');
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════
+   IMAGE FOLLOWER on blog cards
+═══════════════════════════════════════════ */
+const imgFollower = document.getElementById('img-follower');
+const imgFollowerInner = document.getElementById('img-follower-inner');
+const followerLabels = ['AI BRANDING', '30-DAY PLAN', 'COLOUR THEORY'];
+document.querySelectorAll('.bc').forEach((card, i) => {
+  card.addEventListener('mouseenter', () => {
+    imgFollowerInner.textContent = followerLabels[i] || 'READ →';
+    imgFollower.classList.add('show');
+  });
+  card.addEventListener('mouseleave', () => imgFollower.classList.remove('show'));
+});
+
+/* ═══════════════════════════════════════════
+   TYPED WORDS in hero desc
+═══════════════════════════════════════════ */
+const hdesc = document.querySelector('.hdesc');
+if (hdesc) {
+  const words = ['faster than ever before.', 'in 60 seconds flat.', 'with zero design skills.'];
+  let wi = 0, ci = 0, deleting = false;
+  const base = 'AI creative tools built for entrepreneurs who refuse to look small. Design, brand, and publish — ';
+  const cursor = document.createElement('span');
+  cursor.className = 'typed-cursor';
+  hdesc.textContent = base;
+  hdesc.appendChild(cursor);
+  const dynSpan = document.createElement('span'); dynSpan.id = 'typed-dyn';
+  hdesc.insertBefore(dynSpan, cursor);
+
+  function typeLoop() {
+    const word = words[wi];
+    if (!deleting) {
+      dynSpan.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
+    } else {
+      dynSpan.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(typeLoop, 400); return; }
+    }
+    setTimeout(typeLoop, deleting ? 40 : 65);
+  }
+  // Start after loader
+  setTimeout(typeLoop, 2200);
+}
+
+/* ═══════════════════════════════════════════
+   SMOOTH SECTION TRANSITIONS — line reveal
+═══════════════════════════════════════════ */
+const lineObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('revealed'); lineObs.unobserve(e.target); }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.sec-line-reveal').forEach(el => lineObs.observe(el));
+
+/* ═══════════════════════════════════════════
+   PAGE TRANSITION CURTAIN (link clicks)
+═══════════════════════════════════════════ */
+const curtain = document.getElementById('page-curtain');
+document.querySelectorAll('a[href^="http"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const href = link.href;
+    curtain.classList.add('in');
+    setTimeout(() => { window.location.href = href; }, 800);
+  });
+});
+// Curtain out on load
+window.addEventListener('load', () => {
+  setTimeout(() => curtain.classList.add('out'), 100);
+});
+
+/* ═══════════════════════════════════════════
+   FOOTER big text interactive
+═══════════════════════════════════════════ */
+const fbig = document.querySelector('.fbig');
+if (fbig) {
+  fbig.addEventListener('mousemove', e => {
+    const rect = fbig.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    fbig.style.background = `radial-gradient(circle at ${x*100}% 50%, rgba(200,241,53,.04) 0%, transparent 60%)`;
+  });
+  fbig.addEventListener('mouseleave', () => { fbig.style.background = ''; });
+}
+
+/* ═══════════════════════════════════════════
+   ANALYTICS METRIC COUNTERS
+═══════════════════════════════════════════ */
+const metricObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const avEls = e.target.querySelectorAll('.av');
+    avEls.forEach(el => {
+      const orig = el.textContent;
+      const num = parseFloat(orig.replace(/[^0-9.]/g, ''));
+      const suf = orig.replace(/[0-9.]/g, '');
+      if (!isNaN(num)) animateCounter(el, num, suf, 1600);
+    });
+    metricObs.unobserve(e.target);
+  });
+}, { threshold: 0.4 });
+const amEl = document.querySelector('.am');
+if (amEl) metricObs.observe(amEl);
+
+/* ═══════════════════════════════════════════
+   KEYWORD TAGS — interactive filter
+═══════════════════════════════════════════ */
+document.querySelectorAll('.kt').forEach(kt => {
+  kt.addEventListener('click', () => {
+    kt.style.transform = 'scale(.95)';
+    setTimeout(() => { kt.style.transform = ''; }, 150);
+  });
+});
+
+</script>
+</body>
+</html>
